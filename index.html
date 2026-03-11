@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html class="dark" lang="zh-Hant"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Miles's Game Center - 遊戲中心</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#00e65c",
+            "accent": "#ffcc00",
+            "background-light": "#f5f8f7",
+            "background-dark": "#0d1110",
+            "surface-dark": "#161b18", 
+            "surface-light": "#ffffff",
+          },
+          fontFamily: {
+            "display": ["Space Grotesk", "sans-serif"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+</head>
+<style>
+  /* 平滑的主題過渡效果 */
+  html {
+    transition: background-color 0.5s ease, color 0.5s ease;
+  }
+  
+  body {
+    transition: background-color 0.5s ease, color 0.5s ease;
+  }
+  
+  /* 為所有可能受主題影響的元素添加過渡 */
+  html.theme-transitioning * {
+    transition-property: background-color, border-color, color, fill, stroke, opacity, transform;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 0.5s;
+  }
+  
+  /* 正常狀態下沒有過渡，避免初始加載時的動畫 */
+  * {
+    transition: none;
+  }
+  
+  /* 排除某些不需要過渡的元素 */
+  .material-symbols-outlined,
+  img,
+  svg,
+  canvas {
+    transition: none !important;
+  }
+</style>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased min-h-screen flex flex-col">
+<div class="w-full bg-surface-light dark:bg-surface-dark border-b border-gray-200 dark:border-gray-800">
+<header class="layout-container px-4 md:px-10 py-4 flex flex-col md:flex-row items-center justify-between gap-4 max-w-[1280px] mx-auto w-full">
+<div class="flex items-center gap-6 w-full md:w-auto justify-between md:justify-start">
+<div class="flex items-center gap-3 text-slate-900 dark:text-white">
+<div class="size-8 bg-primary/20 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">sports_esports</span>
+</div>
+<h2 class="text-xl font-bold leading-tight tracking-tight">Miles's Game Center</h2>
+</div>
+<button class="md:hidden text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">首頁</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#games">遊戲</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">排行榜</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">關於</a>
+</nav>
+<div class="flex flex-col md:flex-row items-center gap-4 w-full md:w-auto">
+<label class="flex items-center w-full md:w-64 h-10 bg-gray-100 dark:bg-[#1f2622] rounded-lg overflow-hidden border border-transparent focus-within:border-primary transition-colors">
+<div class="flex items-center justify-center pl-3 pr-2 text-slate-400">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="w-full bg-transparent border-none text-slate-900 dark:text-white placeholder-slate-500 text-sm focus:ring-0 px-0 h-full" placeholder="搜尋遊戲..."/>
+</label>
+<div class="flex gap-3 w-full md:w-auto">
+<button id="themeToggle" class="h-10 px-4 bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-slate-900 dark:text-white hover:bg-gray-200 dark:hover:bg-gray-700 text-sm font-bold rounded-lg transition-colors flex items-center justify-center gap-2">
+  <span id="themeIcon" class="material-symbols-outlined text-[18px]">dark_mode</span>
+  <span id="themeText">深色模式</span>
+</button>
+<button class="flex-1 md:flex-none h-10 px-5 bg-primary hover:bg-primary/90 text-background-dark text-sm font-bold rounded-lg transition-colors flex items-center justify-center">
+            註冊
+          </button>
+<button class="flex-1 md:flex-none h-10 px-5 bg-transparent border border-gray-300 dark:border-gray-700 text-slate-900 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800 text-sm font-bold rounded-lg transition-colors flex items-center justify-center">
+            登入
+          </button>
+</div>
+</div>
+</header>
+</div>
+<main class="flex-grow">
+<div class="layout-container flex flex-col justify-center max-w-[1280px] mx-auto px-4 md:px-10 py-8 md:py-12">
+<div class="rounded-xl overflow-hidden relative min-h-[500px] flex items-center justify-center p-8 bg-cover bg-center group" data-alt="Dark gritty urban street basketball court at night with neon lighting" style='background-image: linear-gradient(rgba(13, 17, 16, 0.7) 0%, rgba(13, 17, 16, 0.9) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCZZGEfRo8bWgRGBVjfO56XKvyrtBoUJVJrtbB8x94w-J78P9EqfwgDkeUdQfADbXkxA1XeRH6b8sDSQJpjM6k2GojjMdi5Po9XUW_ToKGZ4YVsKWWw4L8LG6qMbQAQbm5ohmZe0xKnG0J9n5-i4t2JmCPFz68tIhmlvWWSC-tFT7bDsjuH91zJOEd6bF187PYhauQaVjgKtUpMDMeC_TRg80-B3FldQOwc7oROAsfkkLSqAswItYYaKU4SnfFE4DVhGtvpbMr2uHs");'>
+<div class="relative z-10 flex flex-col items-center text-center max-w-3xl gap-6">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 backdrop-blur-sm">
+<span class="size-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-primary text-xs font-bold uppercase tracking-wider">新賽季上線</span>
+</div>
+<h1 class="text-white text-5xl md:text-7xl font-black leading-[0.9] tracking-tighter uppercase drop-shadow-lg">
+            編碼。 <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-green-300">遊玩。</span> <span class="text-accent">灌籃。</span>
+</h1>
+<p class="text-slate-300 text-lg md:text-xl font-normal max-w-2xl leading-relaxed">
+            歡迎來到終極高能量遊戲中心。體驗物理籃球和街頭跑酷，在充滿科技感的遊戲世界中挑戰自我。
+          </p>
+<div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto mt-4">
+<a href="#games" class="h-12 px-8 bg-primary hover:bg-primary/90 text-background-dark text-base font-bold rounded-lg transition-all transform hover:scale-105 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">explore</span>
+              探索遊戲
+            </a>
+<button class="h-12 px-8 bg-surface-dark/50 hover:bg-surface-dark border border-white/10 text-white text-base font-bold rounded-lg backdrop-blur-md transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">trophy</span>
+              排行榜
+            </button>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-background-dark to-transparent"></div>
+</div>
+</div>
+<div class="layout-container max-w-[1280px] mx-auto px-4 md:px-10 pb-16" id="games">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h2 class="text-3xl font-bold text-slate-900 dark:text-white tracking-tight">精選遊戲</h2>
+<p class="text-slate-500 dark:text-slate-400 mt-1">選擇你的挑戰</p>
+</div>
+<div class="hidden sm:flex items-center gap-1 text-primary hover:text-primary/80 font-bold text-sm">
+          2 款遊戲可玩 <span class="material-symbols-outlined text-lg">videogame_asset</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 justify-center">
+<div class="group relative bg-white dark:bg-surface-dark rounded-xl overflow-hidden border border-gray-200 dark:border-gray-800 hover:border-primary/50 dark:hover:border-primary/50 transition-all duration-300 shadow-lg hover:shadow-primary/10 h-full flex flex-col">
+<div class="aspect-video w-full bg-gray-800 relative overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Abstract neon basketball hoop with glowing trajectory lines" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAuTBkYnDnry_FrPs4EcnlHURHeIdUTBqCdmwQrsNc0Vya-a5IN35TwVjXTxD3HT48lBc_YSAvmDSchG7D6saM9b5568OivhOM8fdPEKJG_DJYFIuZdXjtjRRXfbfyf8FsyNkcdMnindYPIi5Zd4awX7lhZYv2MlATR2kgOVsx6kKaSHeXZEYaA86nJ5pgSben_6DlHsOV5EFz9EiHEjzf8t_p4cJy07FdDlIwv3KYukWzwXBOHfyaCIH_6e4JmN9u4wkBgxdAfjZU");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60"></div>
+<div class="absolute top-4 right-4 bg-black/60 backdrop-blur-md px-2 py-1 rounded text-accent text-xs font-bold border border-accent/20">
+              PHYSICS V2
+            </div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Greek Freak: Physics Hoops V2</h3>
+<div class="flex items-center gap-1 text-yellow-400">
+<span class="material-symbols-outlined text-[18px] fill-1">star</span>
+<span class="text-sm font-bold text-slate-700 dark:text-slate-200">4.9</span>
+</div>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-sm mb-6 line-clamp-2 flex-grow">
+              掌握拋物線，統治球場。計算角度、控制力量，在這個物理挑戰中投出不可能的投籃。
+            </p>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex -space-x-2">
+<div class="size-8 rounded-full bg-gray-700 border-2 border-surface-dark bg-cover" data-alt="User avatar 1" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDQFGh5l01P2CmrqOJiKcShglzCQGywOifGu0RH1eG7Hx1hc8_i-aW6b4a11DslqYPuxcZfR-8t_yXWEpNBeem4zpYfA5Q1Q4h069cv95la3Uop_BPHaqTipdU9jn9lyDU0v8ykObCRmXUhU5Oiccjgfrb2VEgsCX2WjCOeRgnRx85jur1SfJcXyJU-MFvyutcxGdMdCZEW2s0VBchIH7-ra9HI6sxyCa0EEqIKY64-wjwzEblS3nrOu3ZrIbBIFqY__RlRDkmQ1fA");'></div>
+<div class="size-8 rounded-full bg-gray-600 border-2 border-surface-dark bg-cover" data-alt="User avatar 2" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAjIOrbTt-t5qQgPItgihi6nOt1y1BBIzGNh8cMfWHOD_9aIVCp1U-l1p2Rs6g-kCbxpTD2qAPIB2NNAE95iIQZqdkYZkkNF0uEXxc6Lz0yukYGIzDFZWbzMEQcTYH7vDslwPS0yaRni9Itm8tPLu9i2oe0sDlFDkRksKHkcl-AwuZ49kh0xthWIevYNUD4wmH8hB6yg_yV6ITMt7XUIxiIjZ6qBatKcObxpgS3IyIHZ4mDYqu5eKJUwkFVcmhC5nhKKGNtyQzr1LI");'></div>
+<div class="size-8 rounded-full bg-gray-800 border-2 border-surface-dark flex items-center justify-center text-[10px] font-bold text-white">
+                  +2k
+                </div>
+</div>
+<a href="ballgame.html" class="h-10 px-6 bg-primary hover:bg-primary/90 text-background-dark text-sm font-bold rounded-lg transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+                開始遊玩
+              </a>
+</div>
+</div>
+</div>
+<div class="group relative bg-white dark:bg-surface-dark rounded-xl overflow-hidden border border-gray-200 dark:border-gray-800 hover:border-primary/50 dark:hover:border-primary/50 transition-all duration-300 shadow-lg hover:shadow-primary/10 h-full flex flex-col">
+<div class="aspect-video w-full bg-gray-800 relative overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110" data-alt="Gritty subway tunnel with graffiti art and running character silhouette" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDo1fY8BD8bjLO-U4eOsZ4cPpO3-Qxg53JpkosWtrQzbJB-6lOaiY3g8KODOcCXWNOi6RH_oQPuqOVFTjqB8c2ldt2bT2GEmXEZWmmofFzQZ0LwG-ss7LncDkRolwebPKnI5sUkASuOTSwQWW55S7k4hUKc0LQP07a5Ov9GflaSYXZsp14r933exYLCQQsL0BQJ7eUvY-C2Ze0ongnRqhjZvyT04z91ESFmb2YSSnCNmeQuDDSLUMnC8zjasXFes5QyGecXIfdl_F0");'></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60"></div>
+<div class="absolute top-4 right-4 bg-black/60 backdrop-blur-md px-2 py-1 rounded text-primary text-xs font-bold border border-primary/20">
+              RUNNER
+            </div>
+</div>
+<div class="p-6 flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Subway Dash 2D</h3>
+<div class="flex items-center gap-1 text-yellow-400">
+<span class="material-symbols-outlined text-[18px] fill-1">star</span>
+<span class="text-sm font-bold text-slate-700 dark:text-slate-200">4.7</span>
+</div>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-sm mb-6 line-clamp-2 flex-grow">
+              躲避障礙物，逃離追捕。收集噴漆罐，解鎖皮膚，在這個街頭跑酷遊戲中留下你的印記。
+            </p>
+<div class="flex items-center justify-between mt-auto">
+<div class="flex -space-x-2">
+<div class="size-8 rounded-full bg-gray-700 border-2 border-surface-dark bg-cover" data-alt="User avatar 3" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAzb8lMyEkKWWccfYZHlXRDZC2B4QW6JfkH4-fc2vusJR6CwzzWT0qyqB_UY6oUfOzjuZx24hZ4bHgLuxpkBak-0v0Fl0qK09xy_Yd5_uscCBfnZPHKm0ceeTBFvSA_vwhQ5_zqLtr9BCTWsCIBTs27SL7L6mpPjFTtccNm8l_ehgNn8IX-jEAeJ6J21g_NhT6tbcWgf0sYi1n1WHdyJtyVOzvvom7GdijjPmlXntGk2Wb6OdBeHLaLzTCPin_aLpxL036Kr9FSfR0");'></div>
+<div class="size-8 rounded-full bg-gray-600 border-2 border-surface-dark bg-cover" data-alt="User avatar 4" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCV-_IiRHbiVQNadTZi9Q-IbzOk1hJHYc6RLi_b9vK8VA1fe3kPoB7EcOJ-rgQInQMABkez1Be8JhgxuHBWR590e-H4_tBfMbUXsAG17v6Lxt91H8flAyzmPvysWW7mx4T3cZfDScKCGOGZUmBpttNXNAn4V9B7D1BNrTQWyHFccDhJ3Q7nmjNZNiS19CWfayCAsMLygIM7FE3xy68rsWf1hDoXeLUxj5PDzSWXaPg05xHod1wHwzHLwP4aQyEqNItcNIuwLb6YR9k");'></div>
+<div class="size-8 rounded-full bg-gray-800 border-2 border-surface-dark flex items-center justify-center text-[10px] font-bold text-white">
+                  +5k
+                </div>
+</div>
+<a href="parkour.html" class="h-10 px-6 bg-primary hover:bg-primary/90 text-background-dark text-sm font-bold rounded-lg transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+                開始遊玩
+              </a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="border-t border-gray-200 dark:border-gray-800 bg-surface-light dark:bg-surface-dark py-8 mt-auto">
+<div class="layout-container max-w-[1280px] mx-auto px-4 md:px-10 flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400">code</span>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">© 2023 Miles's Game Center. All rights reserved.</p>
+</div>
+<div class="flex gap-6">
+<a class="text-slate-500 hover:text-primary transition-colors" href="#">
+<span class="sr-only">Twitter</span>
+<svg aria-hidden="true" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+<path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"></path>
+</svg>
+</a>
+<a class="text-slate-500 hover:text-primary transition-colors" href="#">
+<span class="sr-only">GitHub</span>
+<svg aria-hidden="true" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+<path clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" fill-rule="evenodd"></path>
+</svg>
+</a>
+</div>
+</div>
+</footer>
+<script>
+// 主題切換功能
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = document.getElementById('themeIcon');
+const themeText = document.getElementById('themeText');
+
+// 檢查本地儲存的主題設定或系統偏好
+const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+const savedTheme = localStorage.getItem('theme');
+
+// 設定主題函數 - 改進版，添加平滑過渡
+function setTheme(theme, isInitial = false) {
+    // 如果是初始加載，直接設置主題而不添加過渡class
+    if (!isInitial) {
+        // 添加過渡class來啟用平滑效果
+        document.documentElement.classList.add('theme-transitioning');
+        
+        // 短暫延遲以確保CSS過渡生效
+        setTimeout(() => {
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+                themeIcon.textContent = 'light_mode';
+                themeText.textContent = '淺色模式';
+            } else {
+                document.documentElement.classList.remove('dark');
+                themeIcon.textContent = 'dark_mode';
+                themeText.textContent = '深色模式';
+            }
+            
+            // 過渡完成後移除過渡class
+            setTimeout(() => {
+                document.documentElement.classList.remove('theme-transitioning');
+            }, 500); // 與CSS過渡時間匹配
+        }, 10);
+    } else {
+        // 初始加載時直接設置，不添加過渡效果
+        if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+            themeIcon.textContent = 'light_mode';
+            themeText.textContent = '淺色模式';
+        } else {
+            document.documentElement.classList.remove('dark');
+            themeIcon.textContent = 'dark_mode';
+            themeText.textContent = '深色模式';
+        }
+    }
+    
+    localStorage.setItem('theme', theme);
+}
+
+// 初始化主題
+if (savedTheme) {
+    setTheme(savedTheme, true);
+} else if (prefersDarkScheme.matches) {
+    setTheme('dark', true);
+} else {
+    setTheme('light', true);
+}
+
+// 切換主題事件監聽
+themeToggle.addEventListener('click', () => {
+    const currentTheme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    setTheme(newTheme, false);
+});
+
+// 監聽系統主題變化
+prefersDarkScheme.addEventListener('change', (e) => {
+    if (!localStorage.getItem('theme')) {
+        setTheme(e.matches ? 'dark' : 'light', false);
+    }
+});
+</script>
+</body></html>
